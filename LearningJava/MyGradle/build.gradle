@@ -1,0 +1,24 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+        // MapStruct 본체
+        implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+
+        // MapStruct 어노테이션 프로세서 (컴파일 타임에 매퍼 클래스 생성)
+        annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+}
+
+test {
+    useJUnitPlatform()
+}
